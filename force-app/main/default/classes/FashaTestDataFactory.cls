@@ -4,7 +4,7 @@
  * de commande.
  */
 @isTest
-public class TestDataFactory {
+public class FashaTestDataFactory {
   /**
    * Crée et insère un compte avec le nom fourni.
    *

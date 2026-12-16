@@ -13,14 +13,21 @@ private class testUpdateAccountCA {
    */
   @isTest
   static void testChiffreAffairesUpdatedWhenOrderActivated() {
-    Account acc = TestDataFactory.createAccount('Client Test');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(150);
+    Account acc = FashaTestDataFactory.createAccount('Client Test');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(150);
 
     Test.startTest();
 
     // Création et activation d'une commande de 10 unités à 150 €.
     // Le CA attendu pour le compte est donc de 1 500 €.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 1, 150, 10, true);
+    FashaTestDataFactory.createOrdersWithItems(
+      acc.Id,
+      pbe.Id,
+      1,
+      150,
+      10,
+      true
+    );
 
     Test.stopTest();
 
@@ -46,14 +53,21 @@ private class testUpdateAccountCA {
    */
   @isTest
   static void testChiffreAffairesBulkOver100Orders() {
-    Account acc = TestDataFactory.createAccount('Client Volume');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    Account acc = FashaTestDataFactory.createAccount('Client Volume');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
     Test.startTest();
 
     // Création de 150 commandes afin de reproduire une mise à jour bulk
     // supérieure à la limite de 100 requêtes SOQL.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 150, 100, 1, true);
+    FashaTestDataFactory.createOrdersWithItems(
+      acc.Id,
+      pbe.Id,
+      150,
+      100,
+      1,
+      true
+    );
 
     Test.stopTest();
 
@@ -81,13 +95,20 @@ private class testUpdateAccountCA {
    */
   @isTest
   static void testChiffreAffairesNotImpactedByLaterPriceChange() {
-    Account acc = TestDataFactory.createAccount('Client Prix');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(150);
+    Account acc = FashaTestDataFactory.createAccount('Client Prix');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(150);
 
     Test.startTest();
 
     // Activation de la commande avec un prix de 150 € et une quantité de 10.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 1, 150, 10, true);
+    FashaTestDataFactory.createOrdersWithItems(
+      acc.Id,
+      pbe.Id,
+      1,
+      150,
+      10,
+      true
+    );
 
     // Création d'un nouveau Price Book avec un prix différent pour
     // le même produit afin de simuler un changement de tarif catalogue.
@@ -126,11 +147,11 @@ private class testUpdateAccountCA {
    */
   @isTest
   static void testDraftOrdersAreNotCountedInChiffreAffaires() {
-    Account acc = TestDataFactory.createAccount('Client Brouillon');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    Account acc = FashaTestDataFactory.createAccount('Client Brouillon');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 2, 100, 1, true);
-    List<Order> drafts = TestDataFactory.createOrdersWithItems(
+    FashaTestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 2, 100, 1, true);
+    List<Order> drafts = FashaTestDataFactory.createOrdersWithItems(
       acc.Id,
       pbe.Id,
       3,
@@ -166,11 +187,11 @@ private class testUpdateAccountCA {
    */
   @isTest
   static void testBulkActivationAcrossSeveralAccounts() {
-    Account accountA = TestDataFactory.createAccount('Compte A');
-    Account accountB = TestDataFactory.createAccount('Compte B');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(10);
+    Account accountA = FashaTestDataFactory.createAccount('Compte A');
+    Account accountB = FashaTestDataFactory.createAccount('Compte B');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(10);
 
-    List<Order> ordersA = TestDataFactory.createOrdersWithItems(
+    List<Order> ordersA = FashaTestDataFactory.createOrdersWithItems(
       accountA.Id,
       pbe.Id,
       100,
@@ -178,7 +199,7 @@ private class testUpdateAccountCA {
       2,
       false
     );
-    List<Order> ordersB = TestDataFactory.createOrdersWithItems(
+    List<Order> ordersB = FashaTestDataFactory.createOrdersWithItems(
       accountB.Id,
       pbe.Id,
       100,

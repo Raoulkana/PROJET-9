@@ -13,7 +13,7 @@ private class testMyTeamOrdersController {
    */
   @isTest
   static void testReturnsZeroWhenNoActivatedOrders() {
-    Account acc = TestDataFactory.createAccount('Sans Commande');
+    Account acc = FashaTestDataFactory.createAccount('Sans Commande');
 
     Test.startTest();
     Decimal total = MyTeamOrdersController.getSumOrdersByAccount(acc.Id);
@@ -32,14 +32,21 @@ private class testMyTeamOrdersController {
    */
   @isTest
   static void testReturnsSumOfActivatedOrdersOnly() {
-    Account acc = TestDataFactory.createAccount('Avec Commandes');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    Account acc = FashaTestDataFactory.createAccount('Avec Commandes');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
     // 2 commandes Activated de 100 = 200.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 2, 100, 1, true);
+    FashaTestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 2, 100, 1, true);
 
     // Cette commande est en Draft et doit être ignorée.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 1, 100, 1, false);
+    FashaTestDataFactory.createOrdersWithItems(
+      acc.Id,
+      pbe.Id,
+      1,
+      100,
+      1,
+      false
+    );
 
     Test.startTest();
     Decimal total = MyTeamOrdersController.getSumOrdersByAccount(acc.Id);
@@ -58,16 +65,30 @@ private class testMyTeamOrdersController {
    */
   @isTest
   static void testIgnoresOrdersFromOtherAccounts() {
-    Account accountA = TestDataFactory.createAccount('Compte A');
-    Account accountB = TestDataFactory.createAccount('Compte B');
+    Account accountA = FashaTestDataFactory.createAccount('Compte A');
+    Account accountB = FashaTestDataFactory.createAccount('Compte B');
 
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
     // Compte A : 2 commandes Activated = 200.
-    TestDataFactory.createOrdersWithItems(accountA.Id, pbe.Id, 2, 100, 1, true);
+    FashaTestDataFactory.createOrdersWithItems(
+      accountA.Id,
+      pbe.Id,
+      2,
+      100,
+      1,
+      true
+    );
 
     // Compte B : 3 commandes Activated = 300, qui doivent être ignorées.
-    TestDataFactory.createOrdersWithItems(accountB.Id, pbe.Id, 3, 100, 1, true);
+    FashaTestDataFactory.createOrdersWithItems(
+      accountB.Id,
+      pbe.Id,
+      3,
+      100,
+      1,
+      true
+    );
 
     Test.startTest();
     Decimal total = MyTeamOrdersController.getSumOrdersByAccount(accountA.Id);

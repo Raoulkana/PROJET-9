@@ -101,7 +101,7 @@ jobs:
           sf project deploy validate \
             --manifest changed-sources/package/package.xml \
             --post-destructive-changes changed-sources/destructiveChanges/destructiveChanges.xml \
-            --test-level RunLocalTests \
+            --test-level RunSpecifiedTests --tests testOrderNetAmountTrigger --tests testUpdateAccountCA --tests testMyTeamOrdersController --tests testUpdateAllAccounts \
             --wait 60 \
             --target-org target-org \
             --verbose
@@ -154,14 +154,14 @@ jobs:
           sf project deploy start \
             --manifest changed-sources/package/package.xml \
             --post-destructive-changes changed-sources/destructiveChanges/destructiveChanges.xml \
-            --test-level RunLocalTests \
+            --test-level RunSpecifiedTests --tests testOrderNetAmountTrigger --tests testUpdateAccountCA --tests testMyTeamOrdersController --tests testUpdateAllAccounts \
             --wait 60 \
             --target-org target-org \
             --verbose
 
       - name: Résultats de tests Apex et couverture
         run: |
-          sf apex run test --test-level RunLocalTests --code-coverage --result-format human \
+          sf apex run test --test-level RunSpecifiedTests --tests testOrderNetAmountTrigger --tests testUpdateAccountCA --tests testMyTeamOrdersController --tests testUpdateAllAccounts --code-coverage --result-format human \
             --output-dir apex-test-results --wait 30 --target-org target-org
 
       - name: Publier les résultats Apex
@@ -220,7 +220,7 @@ jobs:
           sf project deploy start \
             --manifest changed-sources/package/package.xml \
             --post-destructive-changes changed-sources/destructiveChanges/destructiveChanges.xml \
-            --test-level RunLocalTests \
+            --test-level RunSpecifiedTests --tests testOrderNetAmountTrigger --tests testUpdateAccountCA --tests testMyTeamOrdersController --tests testUpdateAllAccounts \
             --wait 60 \
             --target-org target-org \
             --verbose

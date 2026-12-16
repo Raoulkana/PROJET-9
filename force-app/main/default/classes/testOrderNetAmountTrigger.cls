@@ -13,11 +13,11 @@ private class testOrderNetAmountTrigger {
    */
   @isTest
   static void testNetAmountCalculatedForAllOrdersInBulkUpdate() {
-    Account acc = TestDataFactory.createAccount('Client NetAmount');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    Account acc = FashaTestDataFactory.createAccount('Client NetAmount');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
     // 200 commandes de 100 € (1 ligne x 1 unité).
-    List<Order> orders = TestDataFactory.createOrdersWithItems(
+    List<Order> orders = FashaTestDataFactory.createOrdersWithItems(
       acc.Id,
       pbe.Id,
       200,
@@ -65,10 +65,10 @@ private class testOrderNetAmountTrigger {
    */
   @isTest
   static void testNullShipmentCostIsTreatedAsZero() {
-    Account acc = TestDataFactory.createAccount('Client Sans Frais');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(100);
+    Account acc = FashaTestDataFactory.createAccount('Client Sans Frais');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(100);
 
-    List<Order> orders = TestDataFactory.createOrdersWithItems(
+    List<Order> orders = FashaTestDataFactory.createOrdersWithItems(
       acc.Id,
       pbe.Id,
       1,
@@ -98,7 +98,7 @@ private class testOrderNetAmountTrigger {
    */
   @isTest
   static void testNetAmountIsSetOnInsert() {
-    Account acc = TestDataFactory.createAccount('Client Insertion');
+    Account acc = FashaTestDataFactory.createAccount('Client Insertion');
 
     Order newOrder = new Order(
       AccountId = acc.Id,

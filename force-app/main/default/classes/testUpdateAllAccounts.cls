@@ -13,12 +13,12 @@ private class testUpdateAllAccounts {
    */
   @isTest
   static void testBatchRecalculatesChiffreAffaires() {
-    Account acc = TestDataFactory.createAccount('Migration Test');
-    PricebookEntry pbe = TestDataFactory.createStandardPricebookEntry(200);
+    Account acc = FashaTestDataFactory.createAccount('Migration Test');
+    PricebookEntry pbe = FashaTestDataFactory.createStandardPricebookEntry(200);
 
     // Simulation d'une migration : les commandes existent déjà
     // au statut "Activated" avant l'exécution du batch.
-    TestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 5, 200, 2, true);
+    FashaTestDataFactory.createOrdersWithItems(acc.Id, pbe.Id, 5, 200, 2, true);
 
     Test.startTest();
 
