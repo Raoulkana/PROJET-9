@@ -100,4 +100,13 @@ private class testMyTeamOrdersController {
       'Les commandes des autres comptes ne doivent pas être incluses.'
     );
   }
+
+  @isTest
+  static void testReturnsZeroWhenAccountIdIsNull() {
+    System.assertEquals(
+      0,
+      MyTeamOrdersController.getSumOrdersByAccount(null),
+      'Sans compte, le total doit être 0.'
+    );
+  }
 }
