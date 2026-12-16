@@ -1,0 +1,25 @@
+<template>
+  <!-- Erreur Apex, aucune commande activée ou total <= 0. -->
+  <template lwc:if={showError}>
+    <div class="slds-box slds-theme_error" data-id="error">
+      <h1>
+        Erreur : pas de commandes rattachées à ce compte ou le montant total des
+        commandes est inférieur ou égal à 0.
+      </h1>
+    </div>
+  </template>
+
+  <!-- Total des commandes activées du compte. -->
+  <template lwc:elseif={showTotal}>
+    <div class="slds-box slds-theme_success" data-id="total">
+      <h1>
+        Total des Commandes :
+        <lightning-formatted-number
+          value={totalAmount}
+          format-style="currency"
+          currency-code={currencyCode}
+        ></lightning-formatted-number>
+      </h1>
+    </div>
+  </template>
+</template>
