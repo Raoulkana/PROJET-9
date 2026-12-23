@@ -75,11 +75,20 @@ jobs:
           npm install --global @salesforce/cli
           echo y | sf plugins install sfdx-git-delta
 
+      - name: Diagnostic du secret (sans l'afficher)
+        env:
+          SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
+        run: |
+          if [ -z "$SF_AUTH_URL" ]; then echo "SF_AUTH_URL est VIDE : secret absent de l'environnement"; exit 1; fi
+          echo "Longueur : ${#SF_AUTH_URL}"
+          case "$SF_AUTH_URL" in force://*) echo "Préfixe force:// OK";; *) echo "Préfixe incorrect";; esac
+          case "$SF_AUTH_URL" in *@*) echo "Contient @";; *) echo "Pas de @";; esac
+
       - name: Authentification Salesforce (sandbox)
         env:
           SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
         run: |
-          echo "$SF_AUTH_URL" > auth-url.txt
+          printf '%s' "$SF_AUTH_URL" | tr -d '[:space:]' > auth-url.txt
           sf org login sfdx-url --sfdx-url-file auth-url.txt --alias target-org --set-default
           rm -f auth-url.txt
 
@@ -128,11 +137,20 @@ jobs:
           npm install --global @salesforce/cli
           echo y | sf plugins install sfdx-git-delta
 
+      - name: Diagnostic du secret (sans l'afficher)
+        env:
+          SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
+        run: |
+          if [ -z "$SF_AUTH_URL" ]; then echo "SF_AUTH_URL est VIDE : secret absent de l'environnement"; exit 1; fi
+          echo "Longueur : ${#SF_AUTH_URL}"
+          case "$SF_AUTH_URL" in force://*) echo "Préfixe force:// OK";; *) echo "Préfixe incorrect";; esac
+          case "$SF_AUTH_URL" in *@*) echo "Contient @";; *) echo "Pas de @";; esac
+
       - name: Authentification Salesforce (sandbox)
         env:
           SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
         run: |
-          echo "$SF_AUTH_URL" > auth-url.txt
+          printf '%s' "$SF_AUTH_URL" | tr -d '[:space:]' > auth-url.txt
           sf org login sfdx-url --sfdx-url-file auth-url.txt --alias target-org --set-default
           rm -f auth-url.txt
 
@@ -195,11 +213,20 @@ jobs:
           npm install --global @salesforce/cli
           echo y | sf plugins install sfdx-git-delta
 
+      - name: Diagnostic du secret (sans l'afficher)
+        env:
+          SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
+        run: |
+          if [ -z "$SF_AUTH_URL" ]; then echo "SF_AUTH_URL est VIDE : secret absent de l'environnement"; exit 1; fi
+          echo "Longueur : ${#SF_AUTH_URL}"
+          case "$SF_AUTH_URL" in force://*) echo "Préfixe force:// OK";; *) echo "Préfixe incorrect";; esac
+          case "$SF_AUTH_URL" in *@*) echo "Contient @";; *) echo "Pas de @";; esac
+
       - name: Authentification Salesforce (production)
         env:
           SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
         run: |
-          echo "$SF_AUTH_URL" > auth-url.txt
+          printf '%s' "$SF_AUTH_URL" | tr -d '[:space:]' > auth-url.txt
           sf org login sfdx-url --sfdx-url-file auth-url.txt --alias target-org --set-default
           rm -f auth-url.txt
 
