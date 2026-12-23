@@ -19,6 +19,7 @@ permissions:
 
 env:
   NODE_VERSION: "20"
+  SF_NODE_VERSION: "22"
 
 jobs:
   # 1) Qualité du code : formatage, lint LWC, tests Jest + couverture.
@@ -67,7 +68,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ env.SF_NODE_VERSION }}
 
       - name: Installer Salesforce CLI et sfdx-git-delta
         run: |
@@ -120,7 +121,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ env.SF_NODE_VERSION }}
 
       - name: Installer Salesforce CLI et sfdx-git-delta
         run: |
@@ -187,7 +188,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ env.SF_NODE_VERSION }}
 
       - name: Installer Salesforce CLI et sfdx-git-delta
         run: |
